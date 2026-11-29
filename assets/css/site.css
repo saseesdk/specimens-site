@@ -781,6 +781,16 @@ html[data-launch="soon"][data-ios="soon"] .stores:has(.big)::before{font-size:15
   .site-head .stores{gap:5px}
   .site-head .play.gp,.site-head .play.gp.as-live,.site-head .play.gp.as-soon{--bh:28px}
   .site-head .gp-badge{border-radius:5px}
+  /* the bottom bar: no name or "Free puzzle game" (owner's call), just the two badges side by side, centred */
+  .cta-rail{justify-content:center;padding:8px 12px calc(8px + env(safe-area-inset-bottom))}
+  .cta-rail .rail-id{display:none}
+  .cta-rail .stores{flex:0 0 auto;gap:10px}
+  .cta-rail .play.gp,.cta-rail .play.gp.as-live,.cta-rail .play.gp.as-soon{--bh:44px}
+  .cta-rail .gp-badge{border-radius:7px}
 }
+/* no "Coming soon" caption anywhere (owner's call): the badges show alone; tapping one before launch still says it's on its way (site.js) */
+.stores::before{display:none!important;content:none!important}
+.soon-cap{display:none!important}
+html[data-launch="soon"][data-ios="soon"] .site-head .stores,html[data-launch="soon"][data-ios="soon"] .cta-rail .stores{flex-wrap:nowrap}
 html[data-launch="soon"][data-ios="soon"] .site-head .stores,html[data-launch="soon"][data-ios="soon"] .cta-rail .stores{flex-wrap:wrap}
 html[data-launch="soon"][data-ios="soon"] .site-head .stores::before,html[data-launch="soon"][data-ios="soon"] .cta-rail .stores::before{font-size:10px;letter-spacing:.12em}
