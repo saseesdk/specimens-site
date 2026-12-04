@@ -1,10 +1,10 @@
 /* =========================================================
    SPECIMENS — site switch
-   launch: "soon"  → every button says "Get it on Google Play" and links to the store
+   launch: "live"  → every button says "Get it on Google Play" and links to the store
    launch: "soon"  → every button says "Coming soon to Google Play" (not a link)
    ========================================================= */
 window.SPECIMENS = {
-  launch: "soon",
+  launch: "live",
   iosLaunch: "soon",   /* App Store button: "soon" = "Coming soon" (not a link); "live" = "Download on the App Store" linking to appStoreUrl */
   appStoreUrl: "https://apps.apple.com/app/id6838748825",
   playUrl: "https://play.google.com/store/apps/details?id=com.vaultrush.game",
