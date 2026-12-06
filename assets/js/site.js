@@ -9,7 +9,13 @@
   function store(k, v) { try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch (e) { return null; } }
 
   /* store link from config */
-  if (cfg.playUrl) $$("a[data-play]").forEach(function (a) { a.href = cfg.playUrl; });
+  /* ?from=ig (Instagram bio) etc. is kept for the visit and passed to Play as the install referrer,
+     so Play Console can split installs by where they came from. */
+  var from = (location.search.match(/[?&]from=([A-Za-z0-9_-]{1,24})/) || [])[1] || store("from");
+  if (from) store("from", from);
+  var refSrc = from ? ({ ig: "instagram", yt: "youtube", fb: "facebook" }[from] || from) : "website";
+  var ref = "utm_source=" + refSrc + "&utm_medium=" + (from ? "bio_link" : "site");
+  if (cfg.playUrl) $$("a[data-play]").forEach(function (a) { a.href = cfg.playUrl + "&referrer=" + encodeURIComponent(ref); });
   if (cfg.appStoreUrl) $$("a[data-appstore]").forEach(function (a) { a.href = cfg.appStoreUrl; });
   $$("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
 
