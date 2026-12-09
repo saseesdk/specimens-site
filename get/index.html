@@ -3,17 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Get Specimens on Google Play</title>
+<title>Get Specimens on iPhone and Android</title>
 <meta property="og:title" content="Specimens: a logic puzzle race">
 <meta property="og:image" content="https://specimens.buenoworks.app/assets/img/og-banner.jpg">
 <link rel="icon" href="/assets/img/favicon.png">
 <style>
   html, body { margin: 0; height: 100%; }
-  body { display: grid; place-items: center; background: #2a140b url(/assets/img/wood.jpg) center / cover; }
+  body { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; background: #2a140b url(/assets/img/wood.jpg) center / cover; }
   a img { display: block; width: min(260px, 70vw); height: auto; }
+  a.as img { width: min(232px, 62vw); }
 </style>
 </head>
 <body>
-<a href="https://play.google.com/store/apps/details?id=com.vaultrush.game&amp;referrer=utm_source%3Dbio_link%26utm_medium%3Dsocial"><img src="/assets/img/google-play-badge.png" alt="Get it on Google Play" width="564" height="168"></a>
+<a class="as" href="https://apps.apple.com/app/id6838748825"><img src="/assets/img/app-store-badge.svg" alt="Download on the App Store" width="120" height="40"></a>
+<a class="gp" href="https://play.google.com/store/apps/details?id=com.vaultrush.game&amp;referrer=utm_source%3Dbio_link%26utm_medium%3Dsocial"><img src="/assets/img/google-play-badge.png" alt="Get it on Google Play" width="564" height="168"></a>
+<script>/* Android visitors see Google Play first */ if (/Android/i.test(navigator.userAgent)) document.body.insertBefore(document.querySelector("a.gp"), document.querySelector("a.as"));</script>
 </body>
 </html>
