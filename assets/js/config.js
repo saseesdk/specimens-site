@@ -5,7 +5,7 @@
    ========================================================= */
 window.SPECIMENS = {
   launch: "live",
-  iosLaunch: "soon",   /* App Store button: "soon" = "Coming soon" (not a link); "live" = "Download on the App Store" linking to appStoreUrl */
+  iosLaunch: "live",   /* App Store button: "soon" = "Coming soon" (not a link); "live" = "Download on the App Store" linking to appStoreUrl */
   appStoreUrl: "https://apps.apple.com/app/id6838748825",
   playUrl: "https://play.google.com/store/apps/details?id=com.vaultrush.game",
   gaId: "G-827Y9LZ0J1"   /* Google Analytics 4 Measurement ID, e.g. "G-ABC123XYZ"; empty = analytics off */
