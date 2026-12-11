@@ -2,7 +2,8 @@
    Where the law asks for consent first (Europe, the UK and similar), it waits for "Allow".
    Everywhere else it counts visits straight away, and the visitor can turn it off in "Cookie settings".
    Set gaId in assets/js/config.js. With no id, nothing loads and no banner shows.
-   Events: play_click (a "Get it on Google Play" button), soon_click (a "Coming soon" button).
+   Events: play_click (a Google Play button), appstore_click (an App Store button), soon_click (a "Coming soon" button).
+   Each carries location (which button) and source (?from= or ?utm_source= of the landing URL).
 
    shortcut: the region is guessed from the browser's time zone (no server lookup), so a visitor in
    Europe with a non-European time zone, or a VPN user, is treated as outside Europe. Upgrade to a
@@ -37,12 +38,13 @@
     s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(id);
     doc.head.appendChild(s);
   }
-  function track(name, where) { if (loaded && window.gtag) window.gtag("event", name, { location: where || location.pathname }); }
+  var q = new URLSearchParams(location.search), src = q.get("from") || q.get("utm_source") || "none";
+  function track(name, where) { if (loaded && window.gtag) window.gtag("event", name, { location: where || location.pathname, source: src }); }
   doc.addEventListener("click", function (e) {
-    var t = e.target.closest && e.target.closest("a[data-play],[data-soon]");
+    var t = e.target.closest && e.target.closest("a[data-play],a[data-appstore],[data-soon]");
     if (!t) return;
-    var where = t.closest(".hero-cta") ? "hero" : t.closest("#cta-rail") ? "rail" : t.closest(".site-head") ? "header" : t.closest("#get") ? "finale" : "other";
-    track(t.hasAttribute("data-soon") ? "soon_click" : "play_click", where);
+    var where = /^\/get\//.test(location.pathname) ? "get_page" : t.closest(".hero-cta") ? "hero" : t.closest("#cta-rail") ? "rail" : t.closest(".site-head") ? "header" : t.closest("#get") ? "finale" : "other";
+    track(t.hasAttribute("data-soon") ? "soon_click" : t.hasAttribute("data-appstore") ? "appstore_click" : "play_click", where);
   });
 
   var banner;

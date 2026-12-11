@@ -12,11 +12,15 @@
   body { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; background: #2a140b url(/assets/img/wood.jpg) center / cover; }
   a img { display: block; width: min(260px, 70vw); height: auto; }
   a.as img { width: min(232px, 62vw); }
+  .consent{position:fixed;left:50%;bottom:16px;width:min(94vw,520px);transform:translateX(-50%);display:none;padding:14px 16px;border-radius:14px;color:#2a1608;background:#f3e3bf;font:16px/1.4 system-ui,sans-serif}
+  .consent.show{display:block} .consent p{margin:0 0 10px} .consent-btns{display:flex;gap:10px;justify-content:flex-end} .consent-btns button{min-height:44px;padding:8px 18px;border-radius:999px;font:inherit;font-weight:600}
 </style>
+<script src="/assets/js/config.js?v=20261209a"></script>
 </head>
 <body>
-<a class="as" href="https://apps.apple.com/app/id6838748825"><img src="/assets/img/app-store-badge.svg" alt="Download on the App Store" width="120" height="40"></a>
-<a class="gp" href="https://play.google.com/store/apps/details?id=com.vaultrush.game&amp;referrer=utm_source%3Dbio_link%26utm_medium%3Dsocial"><img src="/assets/img/google-play-badge.png" alt="Get it on Google Play" width="564" height="168"></a>
+<a class="as" data-appstore href="https://apps.apple.com/app/id6838748825"><img src="/assets/img/app-store-badge.svg" alt="Download on the App Store" width="120" height="40"></a>
+<a class="gp" data-play href="https://play.google.com/store/apps/details?id=com.vaultrush.game&amp;referrer=utm_source%3Dbio_link%26utm_medium%3Dsocial"><img src="/assets/img/google-play-badge.png" alt="Get it on Google Play" width="564" height="168"></a>
 <script>/* Android visitors see Google Play first */ if (/Android/i.test(navigator.userAgent)) document.body.insertBefore(document.querySelector("a.gp"), document.querySelector("a.as"));</script>
+<script src="/assets/js/analytics.js?v=20261211" defer></script>
 </body>
 </html>
